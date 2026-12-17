@@ -44,7 +44,3 @@ No login screen. The whole application is the admin panel.
 - The existing punch-in/punch-out system is not touched.
 
 To restore the sample data, clear the site's local storage and refresh.
-
-## Design
-
-The look is inspired by the "Chinese Ink Wash" film style described in Lemo-Opuscar by Lemomo (LemoLab), https://github.com/lemomo-ai/lemo-opuscar. The CSS and artwork here were written for this project; no files from that repository are included.

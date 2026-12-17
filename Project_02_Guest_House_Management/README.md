@@ -54,7 +54,3 @@ the other: it shows who is using it. A database constraint allows only one activ
 - Guest house address, contact and data are samples.
 - One washing machine and one guest house. The washing machine page reloads every 15 seconds; other pages update when opened or refreshed.
 - This is a development setup (DEBUG on, built-in server, development secret key), not a production deployment.
-
-## Design
-
-The look is inspired by the "Chinese Ink Wash" film style described in Lemo-Opuscar by Lemomo (LemoLab), https://github.com/lemomo-ai/lemo-opuscar. The CSS and artwork here were written for this project; no files from that repository are included.
