@@ -45,8 +45,8 @@ the other: it shows who is using it. A database constraint allows only one activ
     guesthouse/forms.py      input validation
     guesthouse/views/        page logic, one file per module
     guesthouse/urls.py       addresses
-    guesthouse/templates/    HTML pages
-    guesthouse/static/       CSS and JavaScript
+    guesthouse/templates/    HTML pages (and a small script in _scripts.html)
+    guesthouse/static/       CSS and artwork
     guesthouse/tests.py      automated tests (python manage.py test)
 
 ## Simulations and limitations

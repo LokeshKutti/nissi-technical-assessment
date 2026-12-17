@@ -38,6 +38,6 @@
 {% else %}
   {% block guest %}<main><a href="{% url 'login' %}">Log in</a></main>{% endblock %}
 {% endif %}
-<script src="{% static 'guesthouse/app.js' %}?v=2"></script>
+{% include "_scripts.html" %}
 </body>
 </html>
