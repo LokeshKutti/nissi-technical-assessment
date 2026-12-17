@@ -1,0 +1,18 @@
+<div class="layout">
+  <nav class="sidebar">
+    <div class="brand"><strong>Door <span>Access</span></strong><small>ADMIN PANEL</small></div>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+    <a routerLink="/employees" routerLinkActive="active">Employees</a>
+    <a routerLink="/history" routerLinkActive="active">History</a>
+  </nav>
+
+  <main>
+    <router-outlet />
+  </main>
+</div>
+
+<div role="status" aria-live="polite">
+  @if (toasts.toast(); as toast) {
+    <div class="toast" [class.error]="toast.type === 'error'">{{ toast.text }}</div>
+  }
+</div>

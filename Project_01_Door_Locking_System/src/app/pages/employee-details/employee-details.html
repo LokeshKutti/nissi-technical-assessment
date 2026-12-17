@@ -1,0 +1,27 @@
+@if (employee(); as person) {
+  <h1>{{ person.name }}</h1>
+  <p class="subtitle">Employee details</p>
+
+  <div class="panel">
+    <dl>
+      <dt>Record ID</dt><dd>{{ person.id }}</dd>
+      <dt>Employee ID</dt><dd>{{ person.employeeId }}</dd>
+      <dt>Department</dt><dd>{{ person.department }}</dd>
+      <dt>RFID Number</dt><dd>{{ person.rfid }}</dd>
+      <dt>Device ID</dt><dd>{{ person.deviceId }}</dd>
+      <dt>Device Name</dt><dd>{{ person.deviceName }}</dd>
+      <dt>Access Status</dt><dd><app-status-badge [status]="person.accessStatus" /></dd>
+    </dl>
+
+    <div class="buttons">
+      <button type="button" class="btn primary" (click)="access.confirmToggle(person)">
+        {{ person.accessStatus === 'Allowed' ? 'Disable access' : 'Enable access' }}
+      </button>
+      <a class="btn" [routerLink]="['/employees', person.id, 'edit']">Edit</a>
+      <a class="btn" routerLink="/employees">Back</a>
+    </div>
+  </div>
+} @else {
+  <h1>Employee not found</h1>
+  <p class="subtitle"><a routerLink="/employees">Back to the employee list</a></p>
+}

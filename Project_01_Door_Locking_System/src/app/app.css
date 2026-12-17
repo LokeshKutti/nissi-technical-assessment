@@ -1,0 +1,4 @@
+/* The menu itself is styled in styles.css; this file only holds the pop-up message. */
+.toast { position: fixed; right: 20px; bottom: 20px; max-width: calc(100vw - 40px); padding: 13px 20px; font-weight: 500;
+         color: #fff; background: var(--green); border-radius: 10px; box-shadow: 0 12px 30px rgba(40,30,10,.25); }
+.toast.error { background: var(--red); }

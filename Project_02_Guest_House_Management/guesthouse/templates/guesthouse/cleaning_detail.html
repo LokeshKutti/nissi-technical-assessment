@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Kitchen cleaning · {{ task.date|date:"D, d M Y" }}</h1>
+<p class="subtitle">{{ task.assignee.name }} · {% include "guesthouse/_badge.html" with label=task.status %}</p>
+{% if task.submitted_at %}
+<section class="panel narrow">
+  <h2>Completion details</h2>
+  <dl>
+    <dt>Submitted</dt><dd>{{ task.submitted_at|date:"d M Y, g:i A" }}</dd>
+    {% if task.verified_at %}<dt>Verified</dt><dd>{{ task.verified_at|date:"d M Y, g:i A" }}</dd>{% endif %}
+    {% if can_see_proof and task.notes %}<dt>Notes</dt><dd>{{ task.notes|linebreaksbr }}</dd>{% endif %}
+  </dl>
+  {% if can_see_proof and task.photo %}<a href="{{ task.photo.url }}" target="_blank"><img class="photo" src="{{ task.photo.url }}" alt="Cleaning proof"></a>{% endif %}
+  {% if user.is_staff and task.status == 'Pending Verification' %}
+  <div class="row">
+    <form method="post" action="{% url 'cleaning_verify' task.pk 'approve' %}">{% csrf_token %}<button class="btn primary">Approve completion</button></form>
+    <form method="post" action="{% url 'cleaning_verify' task.pk 'reject' %}" data-confirm="Ask for a new photograph?">{% csrf_token %}<button class="btn">Send back</button></form>
+  </div>
+  {% endif %}
+</section>
+{% endif %}
+{% if mine and task.is_open %}
+<div class="columns">
+  <section class="panel">
+    <h2>Complete the cleaning</h2>
+    {% if task.status == 'Scheduled' %}
+    <form method="post" action="{% url 'cleaning_start' task.pk %}">{% csrf_token %}<button class="btn">Start cleaning</button></form>
+    <p></p>
+    {% endif %}
+    <form method="post" action="{% url 'cleaning_submit' task.pk %}" enctype="multipart/form-data" class="form" data-loading>
+      {% csrf_token %}
+      {% include "guesthouse/_fields.html" with form=completion_form %}
+      <button class="btn primary">Submit completion</button>
+    </form>
+  </section>
+  <section class="panel">
+    <h2>Not available on this day?</h2>
+    <p class="hint">Ask to clean earlier, before the scheduled date.</p>
+    <form method="post" action="{% url 'change_request_create' task.pk %}" class="form">
+      {% csrf_token %}
+      {% include "guesthouse/_fields.html" with form=change_form %}
+      <button class="btn">Send request</button>
+    </form>
+  </section>
+</div>
+{% endif %}
+{% if requests and can_see_proof %}
+<h2>Change requests</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Proposed date</th><th>Reason</th><th>Status</th></tr></thead>
+  <tbody>{% for change in requests %}<tr>
+    <td data-label="Proposed date">{{ change.proposed_date|date:"D, d M Y" }}</td>
+    <td data-label="Reason">{{ change.reason }}</td>
+    <td data-label="Status">{% include "guesthouse/_badge.html" with label=change.status %}</td>
+  </tr>{% endfor %}</tbody>
+</table></div>
+{% endif %}
+<p><a class="btn" href="{% url 'cleaning_list' %}">Back</a></p>
+{% endblock %}

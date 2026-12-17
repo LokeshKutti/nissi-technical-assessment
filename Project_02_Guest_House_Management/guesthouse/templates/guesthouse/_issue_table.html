@@ -1,0 +1,16 @@
+<div class="table-wrap"><table>
+  <thead><tr><th>Issue ID</th><th>Title</th><th>Category</th>{% if user.is_staff %}<th>Reported by</th>{% endif %}<th>Reported</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for issue in issues %}
+    <tr>
+      <td data-label="Issue ID">{{ issue.code }}</td>
+      <td data-label="Title">{{ issue.title }}</td>
+      <td data-label="Category">{{ issue.category }}</td>
+      {% if user.is_staff %}<td data-label="Reported by">{{ issue.reporter.name }}</td>{% endif %}
+      <td data-label="Reported">{{ issue.created_at|date:"d M Y" }}</td>
+      <td data-label="Status">{% include "guesthouse/_badge.html" with label=issue.status %}</td>
+      <td><a class="btn" href="{% url 'issue_detail' issue.pk %}">View</a></td>
+    </tr>
+  {% empty %}<tr><td colspan="7" class="empty">No issues to show.</td></tr>{% endfor %}
+  </tbody>
+</table></div>

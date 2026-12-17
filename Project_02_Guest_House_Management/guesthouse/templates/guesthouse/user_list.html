@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Users</h1><p class="subtitle">Manage guest house accounts.</p></div>
+  <a class="btn primary" href="{% url 'user_add' %}">+ Add user</a>
+</div>
+<form class="row filters">
+  <input type="search" name="q" value="{{ search }}" placeholder="Search name or employee ID" aria-label="Search">
+  <button class="btn">Search</button>
+  <a class="btn" href="{% url 'user_list' %}">Clear</a>
+</form>
+<div class="table-wrap"><table>
+  <thead><tr><th>Name</th><th>Employee ID</th><th>Department</th><th>Mobile</th><th>Status</th><th>Actions</th></tr></thead>
+  <tbody>
+  {% for person in users %}
+    <tr>
+      <td data-label="Name">{{ person.name }}</td>
+      <td data-label="Employee ID">{{ person.employee_id }}</td>
+      <td data-label="Department">{{ person.department }}</td>
+      <td data-label="Mobile">{{ person.mobile }}</td>
+      <td data-label="Status">{% include "guesthouse/_badge.html" with label=person.is_active|yesno:"Active,Inactive" %}</td>
+      <td data-label="Actions"><div class="row">
+        <a class="btn" href="{% url 'user_detail' person.pk %}">View</a>
+        <a class="btn" href="{% url 'user_edit' person.pk %}">Edit</a>
+        <form method="post" action="{% url 'user_toggle' person.pk %}" data-confirm="{{ person.is_active|yesno:'Deactivate,Activate' }} {{ person.name }}?">
+          {% csrf_token %}<button class="btn">{{ person.is_active|yesno:"Deactivate,Activate" }}</button>
+        </form>
+      </div></td>
+    </tr>
+  {% empty %}<tr><td colspan="6" class="empty">No users found.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

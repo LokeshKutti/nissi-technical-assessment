@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Admin dashboard</h1>
+<p class="subtitle">{{ house.name }}</p>
+<section class="cards">
+  <a class="card" href="{% url 'user_list' %}"><span class="label">Total users</span><strong>{{ total_users }}</strong></a>
+  <a class="card green" href="{% url 'bed_list' %}?status=Available"><span class="label">Available beds</span><strong>{{ beds.available }}</strong></a>
+  <a class="card red" href="{% url 'bed_list' %}?status=Occupied"><span class="label">Occupied beds</span><strong>{{ beds.occupied }}</strong></a>
+  <a class="card {% if session %}red{% else %}green{% endif %}" href="{% url 'washing' %}"><span class="label">Washing machine</span><strong>{% if session %}In Use{% else %}Available{% endif %}</strong><span class="hint">{% if session %}{{ session.user.name }}{% endif %}</span></a>
+  <a class="card amber" href="{% url 'cleaning_list' %}"><span class="label">Pending cleaning tasks</span><strong>{{ pending_cleaning }}</strong></a>
+  <a class="card" href="{% url 'issue_list' %}"><span class="label">Total issues</span><strong>{{ total_issues }}</strong></a>
+  <a class="card amber" href="{% url 'issue_list' %}?status=pending"><span class="label">Pending issues</span><strong>{{ pending_issues }}</strong></a>
+  <a class="card green" href="{% url 'issue_list' %}?status=finished"><span class="label">Resolved / closed issues</span><strong>{{ resolved_issues }}</strong></a>
+</section>
+<h2>Recent issues</h2>
+{% include "guesthouse/_issue_table.html" with issues=recent_issues %}
+{% endblock %}

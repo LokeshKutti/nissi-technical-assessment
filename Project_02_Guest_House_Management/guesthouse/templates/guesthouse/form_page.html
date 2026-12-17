@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ title }}</h1>
+<p class="subtitle">Fill in the details and save.</p>
+<form method="post" enctype="multipart/form-data" class="panel form" novalidate>
+  {% csrf_token %}
+  {% include "guesthouse/_fields.html" %}
+  <div class="row">
+    <button class="btn primary">Save</button>
+    <a class="btn" href="{% url back %}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Log in · Guest House{% endblock %}
+{% block guest %}
+<main class="login">
+  <section class="welcome">
+    <h1>{{ house.name }}</h1>
+    <p>Everything about your stay, in one place.</p>
+    <ul>
+      <li>Weekly kitchen cleaning</li>
+      <li>Washing machine availability</li>
+      <li>Beds and issue tracking</li>
+    </ul>
+  </section>
+  <section class="signin">
+    <form method="post" class="panel form">
+      {% csrf_token %}
+      <h2>Welcome back</h2>
+      {% if form.errors %}<div class="alert error">Wrong username or password, or the account is deactivated.</div>{% endif %}
+      {% for field in form %}<div class="field">{{ field.label_tag }}{{ field }}</div>{% endfor %}
+      <button class="btn primary">Log in</button>
+    </form>
+  </section>
+</main>
+{% endblock %}

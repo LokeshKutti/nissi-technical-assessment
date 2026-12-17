@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Guest house location</h1>
+<p class="subtitle">Sample address for this prototype.</p>
+<section class="panel narrow">
+  <dl>
+    <dt>Name</dt><dd>{{ house.name }}</dd>
+    <dt>Address</dt><dd>{{ house.address }}</dd>
+    <dt>Landmark</dt><dd>{{ house.landmark }}</dd>
+    <dt>Contact</dt><dd>{{ house.contact }}</dd>
+  </dl>
+  <a class="btn primary" href="{{ house.map_url }}" target="_blank" rel="noopener">Open in Google Maps</a>
+</section>
+{% endblock %}

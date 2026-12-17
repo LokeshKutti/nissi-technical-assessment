@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Welcome, {{ user.name }}</h1>
+<p class="subtitle">{{ house.name }} · {{ house.address }}</p>
+<section class="cards">
+  <a class="card {% if session %}red{% else %}green{% endif %}" href="{% url 'washing' %}">
+    <span class="label">Washing machine</span>
+    <strong>{% if session %}In Use{% else %}Available{% endif %}</strong>
+    <span class="hint">{% if session %}{{ session.user.name }} since {{ session.started_at|time:"g:i A" }}{% else %}Free to use{% endif %}</span>
+  </a>
+  <a class="card" href="{% url 'bed_list' %}">
+    <span class="label">Beds available</span>
+    <strong>{{ beds.available }} / {{ beds.total }}</strong>
+    <div class="meter" title="{{ beds.occupied }} of {{ beds.total }} occupied"><span style="width:{% widthratio beds.occupied beds.total 100 %}%"></span></div>
+    <span class="hint">{{ beds.occupied }} occupied</span>
+  </a>
+  <a class="card amber" href="{% url 'location' %}">
+    <span class="label">Location</span>
+    <strong class="small">{{ house.landmark }}</strong>
+    <span class="hint">View address and map</span>
+  </a>
+</section>
+<h2>Upcoming kitchen cleaning</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Date</th><th>Assigned person</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for task in upcoming %}
+    <tr>
+      <td data-label="Date">{{ task.date|date:"D, d M Y" }}</td>
+      <td data-label="Assigned person">{{ task.assignee.name }}{% if task.assignee == user %} (you){% endif %}</td>
+      <td data-label="Status">{% include "guesthouse/_badge.html" with label=task.status %}</td>
+      <td><a class="btn" href="{% url 'cleaning_detail' task.pk %}">View</a></td>
+    </tr>
+  {% empty %}<tr><td colspan="4" class="empty">No cleaning is scheduled.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+<div class="page-head"><h2>My recent issues</h2><a class="btn primary" href="{% url 'issue_create' %}">+ Raise an issue</a></div>
+{% include "guesthouse/_issue_table.html" %}
+{% endblock %}

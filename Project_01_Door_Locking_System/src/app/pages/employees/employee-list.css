@@ -1,0 +1,5 @@
+.filters { display: flex; flex-wrap: wrap; gap: 10px; }
+.filters input { flex: 1; min-width: 220px; }
+.count { color: var(--muted); font-size: 15px; margin: 16px 0 10px; }
+.actions { display: flex; gap: 6px; }
+.actions .btn { padding: 6px 12px; }

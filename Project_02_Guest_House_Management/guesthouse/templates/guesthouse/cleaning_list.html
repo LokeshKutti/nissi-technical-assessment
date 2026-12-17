@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Kitchen cleaning</h1><p class="subtitle">One cleaning every week.</p></div>
+  {% if user.is_staff %}<a class="btn primary" href="{% url 'schedule_add' %}">+ New schedule</a>{% endif %}
+</div>
+{% if pending_requests %}
+<h2>Change requests waiting</h2>
+{% for change in pending_requests %}
+<div class="panel row spread">
+  <div><strong>{{ change.task.assignee.name }}</strong>: move {{ change.task.date|date:"D d M" }} to <strong>{{ change.proposed_date|date:"D d M" }}</strong><br><span class="hint">{{ change.reason }}</span></div>
+  <div class="row">
+    <form method="post" action="{% url 'change_request_decide' change.pk 'approve' %}">{% csrf_token %}<button class="btn primary">Approve</button></form>
+    <form method="post" action="{% url 'change_request_decide' change.pk 'reject' %}" data-confirm="Reject this request?">{% csrf_token %}<button class="btn">Reject</button></form>
+  </div>
+</div>
+{% endfor %}
+{% endif %}
+<div class="table-wrap"><table>
+  <thead><tr><th>Date</th><th>Assigned person</th><th>Status</th><th>Actions</th></tr></thead>
+  <tbody>
+  {% for task in tasks %}
+    <tr>
+      <td data-label="Date">{{ task.date|date:"D, d M Y" }}</td>
+      <td data-label="Assigned person">{{ task.assignee.name }}{% if task.assignee == user %} (you){% endif %}</td>
+      <td data-label="Status">{% include "guesthouse/_badge.html" with label=task.status %}</td>
+      <td data-label="Actions"><div class="row">
+        <a class="btn" href="{% url 'cleaning_detail' task.pk %}">View</a>
+        {% if user.is_staff and task.is_open %}<a class="btn" href="{% url 'schedule_edit' task.pk %}">Reschedule</a>{% endif %}
+      </div></td>
+    </tr>
+  {% empty %}<tr><td colspan="4" class="empty">No cleaning is scheduled yet.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

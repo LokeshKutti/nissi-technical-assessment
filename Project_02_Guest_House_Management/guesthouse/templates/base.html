@@ -1,0 +1,43 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Guest House{% endblock %}</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Pinyon+Script&display=swap">
+  <link rel="stylesheet" href="{% static 'guesthouse/style.css' %}?v=20">
+</head>
+<body>
+{% if user.is_authenticated %}
+<div class="layout">
+  <nav class="sidebar">
+    <div class="brand"><strong>Guest <span>House</span></strong><small>SUNRISE · CHENNAI</small></div>
+    {% with page=request.resolver_match.url_name path=request.path %}
+      {% if user.is_staff %}
+        <a href="{% url 'admin_dashboard' %}" {% if page == 'admin_dashboard' %}class="active"{% endif %}>Dashboard</a>
+        <a href="{% url 'user_list' %}" {% if 'users' in path %}class="active"{% endif %}>Users</a>
+      {% else %}
+        <a href="{% url 'user_dashboard' %}" {% if page == 'user_dashboard' %}class="active"{% endif %}>Dashboard</a>
+      {% endif %}
+      <a href="{% url 'cleaning_list' %}" {% if 'cleaning' in path %}class="active"{% endif %}>Kitchen cleaning</a>
+      <a href="{% url 'washing' %}" {% if 'washing' in path %}class="active"{% endif %}>Washing machine</a>
+      <a href="{% url 'bed_list' %}" {% if 'beds' in path %}class="active"{% endif %}>Beds</a>
+      <a href="{% url 'issue_list' %}" {% if 'issues' in path %}class="active"{% endif %}>Issues</a>
+      <a href="{% url 'location' %}" {% if page == 'location' %}class="active"{% endif %}>Location</a>
+    {% endwith %}
+    <div class="who">
+      <span>{{ user.name }} · {% if user.is_staff %}Admin{% else %}User{% endif %}</span>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn">Log out</button></form>
+    </div>
+  </nav>
+  <main>
+    {% for message in messages %}<div class="alert {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% else %}
+  {% block guest %}<main><a href="{% url 'login' %}">Log in</a></main>{% endblock %}
+{% endif %}
+<script src="{% static 'guesthouse/app.js' %}?v=2"></script>
+</body>
+</html>

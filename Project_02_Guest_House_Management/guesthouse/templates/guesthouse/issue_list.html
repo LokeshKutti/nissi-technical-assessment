@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{% if user.is_staff %}Reported issues{% else %}My issues{% endif %}</h1><p class="subtitle">Track the latest status.</p></div>
+  {% if not user.is_staff %}<a class="btn primary" href="{% url 'issue_create' %}">+ Raise an issue</a>{% endif %}
+</div>
+<form class="row filters">
+  <select name="status" aria-label="Status">
+    <option value="">All statuses</option>
+    <option value="pending" {% if status == 'pending' %}selected{% endif %}>All pending</option>
+    <option value="finished" {% if status == 'finished' %}selected{% endif %}>Resolved or closed</option>
+    {% for item in statuses %}<option {% if item == status %}selected{% endif %}>{{ item }}</option>{% endfor %}
+  </select>
+  <select name="category" aria-label="Category">
+    <option value="">All categories</option>
+    {% for item in categories %}<option {% if item == category %}selected{% endif %}>{{ item }}</option>{% endfor %}
+  </select>
+  <button class="btn">Filter</button>
+  <a class="btn" href="{% url 'issue_list' %}">Clear</a>
+</form>
+{% include "guesthouse/_issue_table.html" %}
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Washing machine</h1>
+<p class="subtitle">Everyone sees the same status. This page updates every 15 seconds.</p>
+<section class="panel narrow machine {% if session %}busy{% else %}free{% endif %}">
+  {% if session %}
+    {% include "guesthouse/_badge.html" with label="In Use" %}
+    <p><strong>{{ session.user.name }}</strong><br>Started {{ session.started_at|date:"d M, g:i A" }}</p>
+    {% if session.user == user %}
+      <form method="post" action="{% url 'washing_release' %}">{% csrf_token %}<button class="btn primary">Release Machine</button></form>
+    {% endif %}
+  {% else %}
+    {% include "guesthouse/_badge.html" with label="Available" %}
+    <p>The machine is free.</p>
+    {% if not user.is_staff %}
+      <form method="post" action="{% url 'washing_start' %}" data-loading>{% csrf_token %}<button class="btn primary">Start Using</button></form>
+    {% endif %}
+  {% endif %}
+</section>
+<h2>Recent usage</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>User</th><th>Started</th><th>Released</th></tr></thead>
+  <tbody>
+  {% for item in history %}<tr>
+    <td data-label="User">{{ item.user.name }}</td>
+    <td data-label="Started">{{ item.started_at|date:"d M, g:i A" }}</td>
+    <td data-label="Released">{% if item.ended_at %}{{ item.ended_at|date:"d M, g:i A" }}{% else %}Still in use{% endif %}</td>
+  </tr>{% empty %}<tr><td colspan="3" class="empty">No usage yet.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+<script>setTimeout(() => location.reload(), 15000);</script>
+{% endblock %}

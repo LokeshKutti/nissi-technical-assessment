@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ person.name }}</h1>
+<p class="subtitle">{% include "guesthouse/_badge.html" with label=person.is_active|yesno:"Active,Inactive" %}</p>
+<section class="panel narrow">
+  <dl>
+    <dt>Employee ID</dt><dd>{{ person.employee_id }}</dd>
+    <dt>Department</dt><dd>{{ person.department }}</dd>
+    <dt>Email</dt><dd>{{ person.email }}</dd>
+    <dt>Mobile</dt><dd>{{ person.mobile }}</dd>
+    <dt>Username</dt><dd>{{ person.username }}</dd>
+    <dt>Bed</dt><dd>{% if bed %}{{ bed.number }}{% else %}Not assigned{% endif %}</dd>
+  </dl>
+  <div class="row"><a class="btn primary" href="{% url 'user_edit' person.pk %}">Edit</a><a class="btn" href="{% url 'user_list' %}">Back</a></div>
+</section>
+{% endblock %}

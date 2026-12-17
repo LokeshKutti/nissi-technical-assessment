@@ -1,0 +1,59 @@
+@if (id() && !existing) {
+  <h1>Employee not found</h1>
+  <p class="subtitle"><a routerLink="/employees">Back to the employee list</a></p>
+} @else {
+  <h1>{{ existing ? 'Edit employee' : 'Add employee' }}</h1>
+  <p class="subtitle">All fields are required.</p>
+
+  <form class="panel grid" [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <label>
+      Employee Name
+      <input formControlName="name" />
+      <small>{{ error('name') }}</small>
+    </label>
+    <label>
+      Employee ID
+      <input formControlName="employeeId" placeholder="EMP009" />
+      <small>{{ error('employeeId') }}</small>
+    </label>
+    <label>
+      Department
+      <select formControlName="department">
+        <option value="">Select department</option>
+        @for (item of departments; track item) {
+          <option [value]="item">{{ item }}</option>
+        }
+      </select>
+      <small>{{ error('department') }}</small>
+    </label>
+    <label>
+      RFID Number
+      <input formControlName="rfid" placeholder="RF10000009" />
+      <small>{{ error('rfid') }}</small>
+    </label>
+    <label>
+      Device ID
+      <input formControlName="deviceId" placeholder="DEV-01" />
+      <small>{{ error('deviceId') }}</small>
+    </label>
+    <label>
+      Device Name
+      <input formControlName="deviceName" placeholder="Main Entrance" />
+      <small>{{ error('deviceName') }}</small>
+    </label>
+    <label>
+      Access Status
+      <select formControlName="accessStatus">
+        <option value="Allowed">Allowed</option>
+        <option value="Not Allowed">Not Allowed</option>
+      </select>
+    </label>
+
+    <div class="buttons">
+      <button type="submit" class="btn primary" [disabled]="saving()">
+        {{ saving() ? 'Saving…' : existing ? 'Save changes' : 'Add employee' }}
+      </button>
+      <a class="btn" routerLink="/employees">Cancel</a>
+    </div>
+  </form>
+}

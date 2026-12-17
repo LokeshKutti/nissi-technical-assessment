@@ -1,0 +1,21 @@
+<h1>Dashboard</h1>
+<p class="subtitle">Door access summary</p>
+
+<section class="cards">
+  <article class="card">
+    <span class="label">Total employees</span>
+    <strong>{{ store.total() }}</strong>
+  </article>
+  <article class="card green">
+    <span class="label">Allowed access</span>
+    <strong>{{ store.allowed() }}</strong>
+  </article>
+  <article class="card red">
+    <span class="label">Denied access</span>
+    <strong>{{ store.denied() }}</strong>
+  </article>
+  <article class="card amber">
+    <span class="label">Registered RFID cards</span>
+    <strong>{{ store.rfidCards() }}</strong>
+  </article>
+</section>

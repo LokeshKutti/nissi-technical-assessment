@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ issue.code }} · {{ issue.title }}</h1>
+<p class="subtitle">{% include "guesthouse/_badge.html" with label=issue.status %}</p>
+<div class="columns">
+  <section class="panel">
+    <dl>
+      <dt>Reported by</dt><dd>{{ issue.reporter.name }} ({{ issue.reporter.employee_id }})</dd>
+      <dt>Category</dt><dd>{{ issue.category }}</dd>
+      <dt>Occurred</dt><dd>{{ issue.occurred_at|date:"d M Y, g:i A" }}</dd>
+      <dt>Reported</dt><dd>{{ issue.created_at|date:"d M Y, g:i A" }}</dd>
+      <dt>Description</dt><dd>{{ issue.description|linebreaksbr }}</dd>
+      {% if issue.forwarded_at %}<dt>Sent to HR</dt><dd>{{ issue.forwarded_at|date:"d M Y, g:i A" }}</dd>{% endif %}
+      {% if issue.hr_response %}<dt>HR response</dt><dd>{{ issue.hr_response|linebreaksbr }}</dd>{% endif %}
+    </dl>
+    {% if issue.photo %}<a href="{{ issue.photo.url }}" target="_blank"><img class="photo" src="{{ issue.photo.url }}" alt="Photograph of the issue"></a>{% endif %}
+  </section>
+  {% if user.is_staff %}
+  <section>
+    <form method="post" class="panel form" novalidate>
+      {% csrf_token %}
+      <h2>Update issue</h2>
+      {% include "guesthouse/_fields.html" %}
+      <button class="btn primary">Save update</button>
+    </form>
+    <div class="panel">
+      <h2>Email to HR</h2>
+      <p class="hint">Simulated: the email is printed in the server terminal, not delivered.</p>
+      <p><strong>{{ email_subject }}</strong></p>
+      <pre>{{ email_body }}</pre>
+      {% if issue.status != 'Resolved' and issue.status != 'Closed' %}
+      <form method="post" action="{% url 'issue_forward' issue.pk %}" data-confirm="Forward {{ issue.code }} to HR?" data-loading>
+        {% csrf_token %}<button class="btn primary">{% if issue.forwarded_at %}Send to HR again{% else %}Forward to HR{% endif %}</button>
+      </form>
+      {% endif %}
+    </div>
+  </section>
+  {% endif %}
+</div>
+<a class="btn" href="{% url 'issue_list' %}">Back</a>
+{% endblock %}

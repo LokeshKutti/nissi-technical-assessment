@@ -1,0 +1,5 @@
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; max-width: 780px; }
+label { display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; }
+small { color: #b02e22; font-weight: 400; min-height: 16px; }
+input.ng-invalid.ng-touched, select.ng-invalid.ng-touched { border-color: #b02e22; }
+.buttons { grid-column: 1 / -1; display: flex; gap: 10px; }
